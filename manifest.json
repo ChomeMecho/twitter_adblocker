@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "x.com Ad Blocker",
+  "version": "1.0",
+  "description": "Hides promoted/ad placements on x.com.",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "x.com Ad Blocker"
+  },
+  "host_permissions": [
+    "*://x.com/*",
+    "*://*.x.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://x.com/*",
+        "*://*.x.com/*"
+      ],
+      "js": ["contentScript.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
